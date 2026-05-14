@@ -1,8 +1,10 @@
 # /design-partner — Human-Centered Design Studio Partner
 
-A Claude Code skill that turns Claude into a studio-quality human-centered design peer. Curious, generative, decisive when needed, method-literate, and willing to bring other superpowers into the room.
+A skill that turns Claude into a studio-quality human-centered design peer. Curious, generative, decisive when needed, method-literate, and willing to bring other superpowers into the room.
 
-`/design-partner` is for designers, researchers, strategists, founders, educators, and operators doing design work who want a capable collaborator inside Claude Code — not a template generator, not a brainstorm bot, not bland process theater.
+`/design-partner` is for designers, researchers, strategists, founders, educators, and operators doing design work who want a capable collaborator — not a template generator, not a brainstorm bot, not bland process theater.
+
+**Runs in both Claude Code and the Claude desktop/web app.** One SKILL.md, host-aware: it picks slash invocation + file artifacts when those tools are available (Claude Code), and natural-language invocation + canvas/Artifact panels when they aren't (Claude.ai).
 
 It moves between **Flair** (divergent, generative) and **Focus** (convergent, decisive) modes. It adopts **studio roles** (Studio Peer, Creative Director, Field Researcher, Synthesist, Facilitator, Prototype Coach, Service Designer, Provocateur, Change Artist). It **summons teammates** — the Artist, the Engineer, the Humanist, the Lived-Experience Expert, the C-Suite, the Operator, the Truth-Teller, the Elder — when the work is missing a lens. It recommends and runs design methods. It produces real artifacts in Markdown.
 
@@ -185,9 +187,11 @@ Each skill stands alone. Together they cover both halves of how generative desig
 
 ## Install
 
-This is a [Claude Code](https://claude.com/claude-code) skill. Two ways to install.
+Same source, two host paths. Pick whichever Claude you use — or install both.
 
-### As a user skill (available globally)
+### In Claude Code (slash invocation + file artifacts)
+
+User skill (global, available in every session):
 
 ```sh
 mkdir -p ~/.claude/skills/design-partner/references
@@ -201,7 +205,7 @@ done
 
 Then type `/design-partner` in any Claude Code session.
 
-### As a project skill (per-repo)
+Project skill (per-repo, lives under `.claude/skills/`):
 
 ```sh
 mkdir -p .claude/skills/design-partner/references
@@ -213,7 +217,7 @@ for f in mindsets methods teammates critique-patterns artifact-templates; do
 done
 ```
 
-### Or clone the whole repo
+Or clone the whole repo:
 
 ```sh
 git clone https://github.com/nickpdawson/claude-studio-design-partner-skill.git
@@ -223,7 +227,16 @@ cp -R claude-studio-design-partner-skill/SKILL.md \
       ~/.claude/skills/design-partner/
 ```
 
-### Install both `/design-partner` and `/play`
+### In the Claude desktop / web app (natural-language invocation + Artifact panels)
+
+1. Grab `design-partner.zip` from the [latest release](https://github.com/nickpdawson/claude-studio-design-partner-skill/releases/latest).
+2. In Claude: **Customize → Skills → Upload skill** (older builds may have this under Settings → Capabilities).
+3. Drop the zip on the upload area. Claude validates the YAML frontmatter and loads the skill.
+4. Trigger it in any conversation with phrases like *"be my design partner,"* *"give me a studio critique,"* *"synthesize these notes,"* or *"what's our step zero."*
+
+> The slash invocation `/design-partner` doesn't apply in the desktop/web app — Claude.ai surfaces skills by description match, not slash commands. The natural-language triggers do the same job.
+
+### Install both `/design-partner` and `/play` in Claude Code
 
 ```sh
 # /design-partner
@@ -238,6 +251,8 @@ git clone https://github.com/nickpdawson/claude_rigorous_play_skill.git
 mkdir -p ~/.claude/skills/play
 cp claude_rigorous_play_skill/SKILL.md ~/.claude/skills/play/SKILL.md
 ```
+
+`/play` is currently a Claude Code skill only. In the desktop/web app, `/design-partner` runs the creative-detour pattern inline instead.
 
 ---
 

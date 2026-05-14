@@ -1,6 +1,8 @@
 # Artifact Templates
 
-Reusable Markdown structures for the artifacts the skill writes. Load when about to produce a file. Don't copy verbatim — fit the template to the work, and prune sections that aren't earned.
+Reusable Markdown structures for the artifacts the skill produces. Load when about to render a substantial output — as a file in the working directory, inline in the chat, as a canvas/Artifact panel, or as a Markdown block the user can copy into their tool of choice. Don't copy verbatim — fit the template to the work, and prune sections that aren't earned.
+
+These templates describe *shape*, not *delivery*. The "Artifacts" section of `SKILL.md` covers how to pick the delivery mode. The same template works in any of them.
 
 Every artifact opens with the same minimal header:
 
